@@ -1,34 +1,22 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-
-const isDigit = (c: string) => c >= "0" && c <= "9";
-
-// Numeric-aware comparison of two keys: digit runs compare by value
-// (any length, leading zeros ignored), other characters by code.
-function compareKeys(a: string, b: string): number {
-  let i = 0;
-  let j = 0;
-  while (i < a.length && j < b.length) {
-    if (isDigit(a[i]) && isDigit(b[j])) {
-      let s = i;
-      let t = j;
-      while (i < a.length && isDigit(a[i])) i++;
-      while (j < b.length && isDigit(b[j])) j++;
-      const x = a.slice(s, i).replace(/^0+/, "");
-      const y = b.slice(t, j).replace(/^0+/, "");
-      if (x.length !== y.length) return x.length - y.length;
-      if (x !== y) return x < y ? -1 : 1;
-    } else {
-      if (a[i] !== b[j]) return a[i] < b[j] ? -1 : 1;
-      i++;
-      j++;
-    }
+import{readdirSync as R,readFileSync as F,writeFileSync as W}from"node:fs"
+let f=R("/input")[0],a=F("/input/"+f,"utf8").split("\n")
+a.pop()
+let d=c=>c>="0"&&c<="9",k=r=>r.split("\t")[1]
+a.sort((x,y)=>{
+ let p=k(x),q=k(y),i=0,j=0
+ while(i<p.length&&j<q.length){
+  if(d(p[i])&&d(q[j])){
+   let s=i,t=j
+   while(i<p.length&&d(p[i]))i++
+   while(j<q.length&&d(q[j]))j++
+   let m=p.slice(s,i).replace(/^0+/,""),n=q.slice(t,j).replace(/^0+/,"")
+   if(m.length-n.length)return m.length-n.length
+   if(m!=n)return m<n?-1:1
+  }else{
+   if(p[i]!=q[j])return p[i]<q[j]?-1:1
+   i++;j++
   }
-  return (a.length - i) - (b.length - j);
-}
-
-const file = readdirSync("/input")[0];
-const rows = readFileSync("/input/" + file, "utf8").split("\n");
-rows.pop(); // every row ends with LF
-const key = (row: string) => row.split("\t")[1];
-rows.sort((x, y) => compareKeys(key(x), key(y))); // stable sort
-writeFileSync("/output/" + file.replace(/\.in$/, ".out"), rows.join("\n") + "\n");
+ }
+ return p.length-i-(q.length-j)
+})
+W("/output/"+f.replace(/\.in$/,".out"),a.join("\n")+"\n")
