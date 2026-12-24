@@ -17,6 +17,6 @@ a.sort((x,y)=>{
    i++;j++
   }
  }
- return p.length-i-(q.length-j)
+ return p.length-i-q.length+j
 })
 W("/output/"+f.replace(/\.in$/,".out"),a.join("\n")+"\n")
